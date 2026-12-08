@@ -1,0 +1,15 @@
+{
+  "name": "ftc-agent-kit",
+  "description": "The FTC Agent Kit for FIRST Tech Challenge robot code.",
+  "owner": {
+    "name": "FTC Agent Kit"
+  },
+  "plugins": [
+    {
+      "name": "ftc-kit",
+      "description": "FTC Agent Kit: Skills, the Practice Guide and the Tracer for FIRST Tech Challenge robot code.",
+      "source": "./",
+      "license": "MIT"
+    }
+  ]
+}

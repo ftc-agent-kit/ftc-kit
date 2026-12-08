@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ftc": {
+      "type": "http",
+      "url": "https://SERVER-URL-NOT-SET.invalid/mcp"
+    }
+  }
+}

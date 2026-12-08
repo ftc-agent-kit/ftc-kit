@@ -1,0 +1,24 @@
+{
+  "name": "ftc-kit",
+  "version": "0.1.0",
+  "description": "FTC Agent Kit: Skills, the Practice Guide and the Tracer for FIRST Tech Challenge robot code, with lookups in the Kit's Corpus of FTC rules, library docs and Part data.",
+  "author": {
+    "name": "FTC Agent Kit",
+    "url": "https://github.com/ftc-agent-kit"
+  },
+  "homepage": "https://github.com/ftc-agent-kit/ftc-kit",
+  "repository": "https://github.com/ftc-agent-kit/ftc-kit",
+  "license": "MIT",
+  "keywords": ["ftc", "first-tech-challenge", "robotics"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "FTC Kit",
+    "shortDescription": "Build, tune and debug FIRST Tech Challenge robot code",
+    "longDescription": "The FTC Agent Kit gives the agent FTC Skills, the Practice Guide, the Tracer and lookups in the Kit's Corpus of the Competition Manual, FTC library docs and Part data.",
+    "developerName": "FTC Agent Kit",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://github.com/ftc-agent-kit/ftc-kit"
+  }
+}
