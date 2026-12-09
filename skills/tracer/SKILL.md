@@ -85,7 +85,7 @@ With no Tracer in the repo, do steps 1 and 5 only, and ask the team what they sa
 
 1. Build and install as step 2 of the Groundwork's "The robot" part says.
 2. Clear the old lines from logcat: `adb logcat -c`.
-3. The first time you ask for a run in a session, check that the Tracer attached. Ask the team to choose Restart Robot on the Driver Station and wait until it is ready. Then run `adb logcat -d -s Tracer` and look for a line `attached folder=<path>`. If there is none, or there is a `not attached` warning, tell the team the Tracer is not running. For the rest of the session, ask for runs as with no Tracer. The clear in step 2 removes the `attached` line until the next Restart Robot, so look for it only after a Restart Robot.
+3. The first time you ask for a run in a session, check that the Tracer attached. Ask the team to choose Restart Robot on the Driver Station and wait until it is ready. Then run `adb logcat -d -s Tracer` and look for a line `attached folder=<path>`. If there is none, or there is a `not attached` warning, tell the team the Tracer is not running. For the rest of the session, ask for runs as with no Tracer. The clear in step 2 removes the `attached` line until the next Restart Robot, so look for it only after a Restart Robot. Then read the mode: `adb shell cat /sdcard/FIRST/tracer/mode`. No such file means `FULL`. `LOG_ONLY` records no motors, servos or telemetry, and `OFF` records nothing. If the task needs more than the mode records, tell the team and ask them to change it with the Driver Station OpMode **Tracer: Settings and Self-Test** (dpad up records more). Do not change the mode yourself. The team may have turned it down on purpose.
 4. Note the newest Trace now on the hub: `adb shell ls /sdcard/FIRST/tracer/`. Write down the highest run number. If the folder does not exist yet, no run has been recorded, so any run number is new.
 5. Tell the team what to run and how to stay safe, as step 3 of the Groundwork's "The robot" part says. Ask them to press Init, Start and then Stop.
 
@@ -113,10 +113,11 @@ Take the last line that holds `stop run=`. If there is none, list the folder wit
 
 The stop line looks like `stop run=42 file=/sdcard/FIRST/tracer/00042-Shooter_TeleOp-20261207-174422.txt entries=1234 bytes=56789 dropped=0 truncated=false opmode=Shooter TeleOp`. The file is complete when the stop line appears.
 
-1. If the stop line has `failed=true`, as in `stop run=42 file=... failed=true opmode=Shooter TeleOp`, the run has no complete Trace. Run `adb logcat -d -s Tracer:W` for the cause and tell the team. With `file=?` there is no file, so pull nothing. A named file holds only what was written before the failure and has no `#end`. Pull it only if that part helps.
-2. Check the run. The `opmode=` value is the OpMode you asked for, and the run number is higher than the one you wrote down. If either check fails, tell the team and ask for the run again.
-3. Make sure `.traces/` is in the repo's `.gitignore`. Add the line `.traces/` if it is missing. If the folder `.traces` does not exist at the root of the repo, create it with `mkdir .traces`.
-4. Pull the file into `.traces/`, with the path exactly as `file=` prints it: `adb pull /sdcard/FIRST/tracer/00042-Shooter_TeleOp-20261207-174422.txt .traces/`. On a hub the path may start `/storage/emulated/0/FIRST/tracer/`. That is the same folder.
+1. If the stop line has `off=true`, as in `stop run=? file=? off=true opmode=Shooter TeleOp`, the Tracer mode was `OFF` and there is no Trace. Pull nothing. Tell the team, as in step 3 of "Asking for a run".
+2. If the stop line has `failed=true`, as in `stop run=42 file=... failed=true opmode=Shooter TeleOp`, the run has no complete Trace. Run `adb logcat -d -s Tracer:W` for the cause and tell the team. With `file=?` there is no file, so pull nothing. A named file holds only what was written before the failure and has no `#end`. Pull it only if that part helps.
+3. Check the run. The `opmode=` value is the OpMode you asked for, and the run number is higher than the one you wrote down. If either check fails, tell the team and ask for the run again.
+4. Make sure `.traces/` is in the repo's `.gitignore`. Add the line `.traces/` if it is missing. If the folder `.traces` does not exist at the root of the repo, create it with `mkdir .traces`.
+5. Pull the file into `.traces/`, with the path exactly as `file=` prints it: `adb pull /sdcard/FIRST/tracer/00042-Shooter_TeleOp-20261207-174422.txt .traces/`. On a hub the path may start `/storage/emulated/0/FIRST/tracer/`. That is the same folder.
 
 To see Tracer warnings, such as a device it could not record, run `adb logcat -d -s Tracer:W`.
 
@@ -128,7 +129,7 @@ Applies when a Trace is in `.traces/`.
 
 Never load the whole Trace. It can grow to 64 MiB. Use your search tool on the file.
 
-1. Read the header: every line that starts with `#` before the first entry. `#opmode`, `#opmodeKind` and `#hubTime` say which run this is. Each `#device` line names a configured device and says `recorded` or `not recorded`. A device with several names in the configuration is recorded under the alphabetically first one, which may not be the name the code uses.
+1. Read the header: every line that starts with `#` before the first entry. `#opmode`, `#opmodeKind` and `#hubTime` say which run this is. `#mode` is `FULL` or `LOG_ONLY`. A Trace with no `#mode` line is from an older Tracer and is `FULL`. Each `#device` line names a configured device and says `recorded` or `not recorded`. A device with several names in the configuration is recorded under the alphabetically first one, which may not be the name the code uses.
 2. Read the summary lines. Search for lines that start with `#summary`, `#loop`, `#lookupFailed`, `#dropped`, `#faults`, `#truncated` and `#end`.
 3. Then search for the names and the time span you need.
 
@@ -153,6 +154,7 @@ Values are written as the code passed them, before the SDK clips them or applies
 
 Applies before you draw any conclusion from a Trace. State the limits that touch your conclusion.
 
+- A `LOG_ONLY` Trace has no `#device` lines and no `dev:` or `tel:` entries. It holds the lifecycle, the gamepads, `Tracer.log` and `Tracer.loopStart`. An iterative OpMode has a loop time in it only if it calls `Tracer.loopStart()`.
 - Only devices of the SDK's `DcMotorImplEx`, `ServoImplEx` and `CRServoImplEx` classes are recorded. IMUs, sensors, odometry computers, cameras, `LynxModule`, voltage sensors, custom drivers and subclasses are not. Their `#device` line says `not recorded`.
 - Motor `getPower`, `isBusy`, `setPIDFCoefficients` and `setTargetPositionTolerance` are not recorded. Neither are servo `getPosition`, `scaleRange` and `setPwmRange`, nor `setPulseWidth` on a servo or CR servo, which moves it in SDK 12.
 - Telemetry given as a function, `telemetry.log()`, `Line.addData`, `Item.setValue` and `speak` are not recorded. FTC Dashboard packets are not recorded.
