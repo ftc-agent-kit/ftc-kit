@@ -85,9 +85,9 @@ AGENT_COMMAND_SPAN = re.compile(r"`((?:claude|codex|agy) [^`]+)`")
 INSTALL_LIKE = re.compile(r"^(?:claude|codex|agy) plugin (?:marketplace add|install|add)\b")
 SIGN_IN_COMMAND = re.compile(r"`(/mcp|(?:claude|codex|agy) [^`]+)`")
 PLUGIN_ID = re.compile(r"\bftc-kit@([A-Za-z0-9_-]+)")
-TRACER_COORDINATE = re.compile(r"\bcom\.github\.[A-Za-z0-9_.-]+:tracer\b")
-TRACER_GRADLE = re.compile(r"\bimplementation '(com\.github\.[A-Za-z0-9_.-]+:tracer):([^']*)'")
-TRACER_TAG = re.compile(r"^v(\d+\.\d+\.\d+)$")
+TRACER_COORDINATE = re.compile(r"\bio\.github\.[A-Za-z0-9_.-]+:tracer\b")
+TRACER_GRADLE = re.compile(r"\bimplementation '(io\.github\.[A-Za-z0-9_.-]+:tracer):([^']*)'")
+TRACER_VERSION_FORM = re.compile(r"^\d+\.\d+\.\d+$")
 INCLUDE_GROUP = re.compile(r"includeGroup '([^']+)'")
 # A quoted part name. Group "skill" names the file whose headings must hold it.
 # Without it, the heading must be in the same file or in a shared file.
@@ -559,7 +559,7 @@ def check_tracer_coordinate():
         for group in INCLUDE_GROUP.findall(text):
             groups.setdefault(group, rel)
     if not found:
-        fail("skills/tracer/SKILL.md: states no Tracer coordinate com.github.<owner>:tracer")
+        fail("skills/tracer/SKILL.md: states no Tracer coordinate io.github.<owner>:tracer")
         return
     if len(found) > 1:
         listing = ", ".join(f"{c} in {rel}" for c, rel in sorted(found.items()))
@@ -572,20 +572,20 @@ def check_tracer_coordinate():
 
 
 def check_tracer_version():
-    """Every Gradle line for the Tracer gives the JitPack tag v<version>, or ... where any version
+    """Every Gradle line for the Tracer gives a Maven Central version <x.y.z>, or ... where any version
     is meant. "Offer and install", where the agent finds the line to add, has one at TRACER_VERSION."""
     for md in skill_files():
         for coordinate, version in TRACER_GRADLE.findall(md.read_text(encoding="utf-8")):
-            if version != "..." and not TRACER_TAG.match(version):
-                fail(f"{rel_of(md)}: Gradle line {coordinate}:{version} must end :v<version>, such as :v{TRACER_VERSION}")
+            if version != "..." and not TRACER_VERSION_FORM.match(version):
+                fail(f"{rel_of(md)}: Gradle line {coordinate}:{version} must end :<version>, such as :{TRACER_VERSION}")
     text = read_text(TRACER)
     install = section(text, "## Offer and install") if text else None
     if install is None:
         fail(f"{TRACER}: no '## Offer and install' section")
         return
     versions = [v for _, v in TRACER_GRADLE.findall(install)]
-    if f"v{TRACER_VERSION}" not in versions:
-        fail(f"{TRACER}: 'Offer and install' has no Tracer line at v{TRACER_VERSION}, found {versions}")
+    if TRACER_VERSION not in versions:
+        fail(f"{TRACER}: 'Offer and install' has no Tracer line at {TRACER_VERSION}, found {versions}")
 
 
 def check_practices():

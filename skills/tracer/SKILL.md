@@ -34,18 +34,18 @@ Check the connection with `adb devices`. A line that ends in `device` means the 
 
 ## Offer and install
 
-Applies when a Skill needs a Trace or the team asks for the Tracer, and no Gradle file of the repo has `com.github.ftc-agent-kit:tracer` or a `tracer-*.jar` line.
+Applies when a Skill needs a Trace or the team asks for the Tracer, and no Gradle file of the repo has `io.github.ftc-agent-kit:tracer` or a `tracer-*.jar` line.
 
 1. If `AGENTS.md` records that the team declined the Tracer, do not offer it again. Tell the team you have no Trace to read, and work without one.
 2. Otherwise ask one yes-or-no question that names what the team gets and what it costs. Example: "I can add the Tracer. It records every run on the robot, so I can read what happened when something goes wrong. It's one Gradle line and no change to your OpModes. Want it?"
 3. On a no, record the decline as a Convention line, as the Groundwork's "Recording a Convention" says. Example: `- No Tracer in this repo. (team's choice, 2026-12-07)`
 4. On a yes, search the repo's Java files for `TracerHook` and `package org.ftcagentkit.tracer`. A match is a copy of the Tracer's code, such as an earlier prototype. Show where it is and ask the team to remove it before you go on. Two copies would each record every run.
 5. Open the Gradle file that holds the repo's `repositories` and `dependencies` blocks. That is `build.dependencies.gradle` at the root, or `TeamCode/build.gradle`.
-6. If the `repositories` block has no JitPack line, add `maven { url = 'https://jitpack.io' }`. If the JitPack block has a `content { includeGroup ... }` filter, add `includeGroup 'com.github.ftc-agent-kit'` inside it. Otherwise Gradle never looks for the Tracer on JitPack.
-7. Add `implementation 'com.github.ftc-agent-kit:tracer:v0.1.0'` to the `dependencies` block.
+6. If the `repositories` block of that file, or of the root `build.gradle`, has no `mavenCentral()` line, add one. The FTC template already has it.
+7. Add `implementation 'io.github.ftc-agent-kit:tracer:0.1.0'` to the `dependencies` block.
 8. Build and install as step 2 of the Groundwork's "The robot" part says. Change no OpMode. The Tracer attaches itself when the app starts. Check that it attached, as steps 2 and 3 of "Asking for a run" say.
 
-The Tracer builds against FTC SDK 12.0.0 and 11.0.0. It has not run on a hub with either. On another SDK version, tell the team it has not been tried there.
+The Tracer builds against FTC SDK 12.0.0, 11.1.0 and 11.0.0. It has not run on a hub with any of them. On another SDK version, tell the team it has not been tried there.
 
 ## Where Traces are stored
 
@@ -123,6 +123,8 @@ To see Tracer warnings, such as a device it could not record, run `adb logcat -d
 
 While a run is live and the cable is in, you can read the end of its file on the hub with `adb shell tail -n 50 <file>`.
 
+Without a cable, the team can download a Trace in a browser on the robot's Wi-Fi from `http://192.168.43.1:8080/tracer`. The page lists the Traces newest first and opens each as text. Ask the team to save the file into `.traces/` under its own name. It is for the pits. Never ask for it during a match.
+
 ## Reading
 
 Applies when a Trace is in `.traces/`.
@@ -179,7 +181,7 @@ Applies when a fix is confirmed on the robot.
 Applies when the team asks to remove the Tracer, or the Tracer stops the team's code from working as it does without it.
 
 1. Remove every `Tracer.log` call, every `Tracer.loopStart()` call and every `import org.ftcagentkit.tracer.Tracer;`. The build fails while any is left.
-2. Delete the Tracer's Gradle line: `implementation 'com.github.ftc-agent-kit:tracer:...'`, or `implementation files('libs/tracer-0.1.0.jar')` together with `TeamCode/libs/tracer-0.1.0.jar`. Leave the JitPack line, which other libraries may use.
+2. Delete the Tracer's Gradle line: `implementation 'io.github.ftc-agent-kit:tracer:...'`, or `implementation files('libs/tracer-0.1.0.jar')` together with `TeamCode/libs/tracer-0.1.0.jar`. Leave the `mavenCentral()` line, which other libraries use.
 3. Build and install as step 2 of the Groundwork's "The robot" part says. The Traces stay in `/sdcard/FIRST/tracer/` until someone deletes them.
 4. If the team asked for the removal, record it as a Convention line, as step 3 of "Offer and install" says.
 

@@ -169,7 +169,7 @@ The check also fails when:
 - the install commands (`plugin marketplace add`, `plugin install`, `plugin add`) in this README's Install part are not exactly the Kit's five
 - the update commands here and in the Groundwork's "Kit updates" part differ, or either file names `ftc-kit@` with a marketplace other than `ftc-agent-kit`
 - the sign-in commands in code spans (`/mcp` and the `claude`, `codex` and `agy` commands) here and in the Groundwork's "Signing in" part differ
-- the skill files give the Tracer's Maven coordinate or its `includeGroup` in two ways, a Gradle line for the Tracer does not end `:v<three numbers>` or `:...`, or the tracer skill's "Offer and install" part has no line at the version in `check.py`
+- the skill files give the Tracer's Maven coordinate or its `includeGroup` in two ways, a Gradle line for the Tracer does not end `:<three numbers>` or `:...`, or the tracer skill's "Offer and install" part has no line at the version in `check.py`
 - the Practice Guide does not have twelve Practices, links each, and gives each its three headings and a `Reference Repo:` line
 
 It also prints every pointer into the Reference Repo. To check those pointers against a local checkout of the Reference Repo, add `--reference-repo <path>`.
