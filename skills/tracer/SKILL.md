@@ -42,7 +42,7 @@ Applies when a Skill needs a Trace or the team asks for the Tracer, and no Gradl
 4. On a yes, search the repo's Java files for `TracerHook` and `package org.ftcagentkit.tracer`. A match is a copy of the Tracer's code, such as an earlier prototype. Show where it is and ask the team to remove it before you go on. Two copies would each record every run.
 5. Open the Gradle file that holds the repo's `repositories` and `dependencies` blocks. That is `build.dependencies.gradle` at the root, or `TeamCode/build.gradle`.
 6. If the `repositories` block of that file, or of the root `build.gradle`, has no `mavenCentral()` line, add one. The FTC template already has it.
-7. Add `implementation 'io.github.ftc-agent-kit:tracer:0.1.0'` to the `dependencies` block.
+7. Add `implementation 'io.github.ftc-agent-kit:tracer:0.2.0'` to the `dependencies` block.
 8. Build and install as step 2 of the Groundwork's "The robot" part says. Change no OpMode. The Tracer attaches itself when the app starts. Check that it attached, as steps 2 and 3 of "Asking for a run" say.
 
 The Tracer builds against FTC SDK 12.0.0, 11.1.0 and 11.0.0. It has not run on a hub with any of them. On another SDK version, tell the team it has not been tried there.
@@ -181,7 +181,7 @@ Applies when a fix is confirmed on the robot.
 Applies when the team asks to remove the Tracer, or the Tracer stops the team's code from working as it does without it.
 
 1. Remove every `Tracer.log` call, every `Tracer.loopStart()` call and every `import org.ftcagentkit.tracer.Tracer;`. The build fails while any is left.
-2. Delete the Tracer's Gradle line: `implementation 'io.github.ftc-agent-kit:tracer:...'`, or `implementation files('libs/tracer-0.1.0.jar')` together with `TeamCode/libs/tracer-0.1.0.jar`. Leave the `mavenCentral()` line, which other libraries use.
+2. Delete the Tracer's Gradle line: `implementation 'io.github.ftc-agent-kit:tracer:...'`, or `implementation files('libs/tracer-0.2.0.jar')` together with `TeamCode/libs/tracer-0.2.0.jar`. Leave the `mavenCentral()` line, which other libraries use.
 3. Build and install as step 2 of the Groundwork's "The robot" part says. The Traces stay in `/sdcard/FIRST/tracer/` until someone deletes them.
 4. If the team asked for the removal, record it as a Convention line, as step 3 of "Offer and install" says.
 
