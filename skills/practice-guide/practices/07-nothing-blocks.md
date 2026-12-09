@@ -24,6 +24,8 @@ Use an `ElapsedTime`: call `reset()` when a wait begins, and check `seconds()` o
 
 A CubeLib command runs a `StateMachine` of `State`s, one step per loop. A `State` moves on through a `Transition` built from a `BooleanSupplier`. The `State` checks that supplier each time it runs, once per loop. `minTime` and `maxTime` are in milliseconds. A transition fires only after `minTime`, and the state ends at `maxTime` even if no transition fired. Give a state that waits on a sensor a `maxTime`, so a sensor that never trips cannot stall the command.
 
+To show which step is running, give each `State` a name, as in `new State("park")`, and put `getCurrentStateName()` in telemetry. It returns null for a state with no name and once the machine has stopped. It needs CubeLib 1.0.0-beta.3 or later. An older CubeLib has no such method, so a repo on one keeps the step's name in its own field.
+
 Reference Repo: `TeamCode/src/main/java/org/firstinspires/ftc/teamcode/robot/commands/ScoreCommand.java`
 
 ## How this looks in SolversLib
