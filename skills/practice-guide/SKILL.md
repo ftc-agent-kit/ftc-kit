@@ -15,7 +15,7 @@ A Practice is an outcome a Team Repo should achieve, with the reason it matters 
 4. Propose a change only when the repo does not achieve the outcome and the task touches that code. The Groundwork says how to offer it.
 5. In a Practice's file, read only the library sections that match the repo:
    - "Plain OpModes" when the repo uses none of CubeLib, SolversLib or NextFTC.
-   - "CubeLib" when Gradle has `com.github.kleongf:Cubelib`.
+   - "CubeLib" when Gradle has `io.github.kleongf:Cubelib`, from Maven Central, or `com.github.kleongf:Cubelib`, from JitPack.
    - "SolversLib" when Gradle has a dependency in the group `org.solverslib`.
    - "NextFTC v2" when Gradle has a `dev.nextftc.v2` dependency.
    - "FTC Dashboard" and "Panels" in Practice 2, when Gradle has `com.acmerobotics.dashboard` or `com.bylazar`.
