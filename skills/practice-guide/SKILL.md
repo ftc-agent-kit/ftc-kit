@@ -43,8 +43,8 @@ A Practice with no section for the repo's library still applies. Work from the o
 The Reference Repo shows every Practice as working code. Each Practice's file has a line that starts `Reference Repo:` and names the file to read.
 
 - Repository: https://github.com/ftc-agent-kit/reference-repo
-- Release the Kit goes with: none yet. Until a release is named here, read the default branch.
+- Release the Kit goes with: `v0.1.0`.
 
-To read a file, open `https://github.com/ftc-agent-kit/reference-repo/blob/<release>/<path>`, with the default branch in place of `<release>` until a release is named. Read it as an example of the outcome. Do not copy its structure into a repo that already has its own.
+To read a file, open `https://github.com/ftc-agent-kit/reference-repo/blob/<release>/<path>`. Read it as an example of the outcome. Do not copy its structure into a repo that already has its own.
 
 The Reference Repo uses FTC SDK 12.0.0, Pedro Pathing 3.0.2 and CubeLib. A new or empty Team Repo starts from it.

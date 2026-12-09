@@ -25,7 +25,7 @@ Onboard writes down facts about a Team Repo so that later sessions start right. 
 ## A new or empty repo
 
 1. Find the Reference Repo's repository and release in "The Reference Repo" part of the `practice-guide` skill of `ftc-kit`.
-2. Clone it into a temporary folder outside the Team Repo: `git clone --depth 1 --branch <release> <repository> <folder>`. While no release is named, leave out `--branch <release>`. If the clone fails, show the error and stop.
+2. Clone it into a temporary folder outside the Team Repo: `git clone --depth 1 --branch <release> <repository> <folder>`. If the clone fails, show the error and stop.
 3. If the Team Repo folder is not a git repository yet, run `git init` in it.
 4. List the files in the Team Repo that the copy would replace, as a count per folder. Tell the team the copy also brings the Reference Repo's own `README.md`, which describes the Reference Repo, and its licence file if it has one. If the clone's FTC SDK version, on the `org.firstinspires.ftc` lines of `build.dependencies.gradle`, differs from the Team Repo's, name both. The copy brings the clone's. If nothing would be replaced, go on without asking. Otherwise show the list and wait for a yes.
 5. Copy every file of the clone except `.git` into the root of the Team Repo. Then delete the clone.

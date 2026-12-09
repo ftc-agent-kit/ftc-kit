@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "ftc": {
-      "serverUrl": "https://SERVER-URL-NOT-SET.invalid/mcp"
+      "serverUrl": "https://ftc-kit-server.gevikfonn.workers.dev/mcp"
     }
   }
 }
