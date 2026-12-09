@@ -111,7 +111,7 @@ adb logcat -d -s Tracer:I -e "^stop run="
 
 Take the last line that holds `stop run=`. If there is none, list the folder with `adb shell ls /sdcard/FIRST/tracer/` and take the file with the highest run number.
 
-The stop line looks like `stop run=42 file=/sdcard/FIRST/tracer/00042-Shooter_TeleOp-20261207-174422.txt entries=1234 bytes=56789 dropped=0 truncated=false opmode=Shooter TeleOp`. The file is complete when the stop line appears.
+The stop line looks like `stop run=42 file=/sdcard/FIRST/tracer/00042-Shooter_TeleOp-20261207-174422.txt entries=1234 bytes=56789 dropped=0 truncated=false syncMaxMs=4 opmode=Shooter TeleOp`. The file is complete when the stop line appears.
 
 1. If the stop line has `off=true`, as in `stop run=? file=? off=true opmode=Shooter TeleOp`, the Tracer mode was `OFF` and there is no Trace. Pull nothing. Tell the team, as in step 3 of "Asking for a run".
 2. If the stop line has `failed=true`, as in `stop run=42 file=... failed=true opmode=Shooter TeleOp`, the run has no complete Trace. Run `adb logcat -d -s Tracer:W` for the cause and tell the team. With `file=?` there is no file, so pull nothing. A named file holds only what was written before the failure and has no `#end`. Pull it only if that part helps.
