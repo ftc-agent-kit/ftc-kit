@@ -158,7 +158,7 @@ Applies before you draw any conclusion from a Trace. State the limits that touch
 
 - A `LOG_ONLY` Trace has no `#device` lines and no `dev:` or `tel:` entries. It holds the lifecycle, the gamepads, `Tracer.log` and `Tracer.loopStart`. An iterative OpMode has a loop time in it only if it calls `Tracer.loopStart()`.
 - Only devices of the SDK's `DcMotorImplEx`, `ServoImplEx` and `CRServoImplEx` classes are recorded. IMUs, sensors, odometry computers, cameras, `LynxModule`, voltage sensors, custom drivers and subclasses are not. Their `#device` line says `not recorded`.
-- Motor `getPower`, `isBusy`, `setPIDFCoefficients` and `setTargetPositionTolerance` are not recorded. Neither are servo `getPosition`, `scaleRange` and `setPwmRange`, nor `setPulseWidth` on a servo or CR servo, which moves it in SDK 12.
+- Motor `getPower`, `isBusy`, `setPIDFCoefficients`, `setTargetPositionTolerance`, `setPowerFloat` and `setCurrentAlert` are not recorded. Neither are servo `getPosition`, `getPulseWidth`, `scaleRange` and `setPwmRange`. On SDK 12, `setPulseWidth` on a servo or CR servo is recorded as `dev:<servo>.setPulseWidth`.
 - Telemetry given as a function, `telemetry.log()`, `Line.addData`, `Item.setValue` and `speak` are not recorded. FTC Dashboard packets are not recorded.
 - Gamepad presses shorter than 20 ms are missed.
 - The Tracer makes no hub reads of its own. It records only what the code asked for. A sensor the code never read leaves nothing.
